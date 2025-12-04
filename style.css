@@ -1,0 +1,448 @@
+/* Estilos específicos para a página Galeria (escopados em body.galeria)
+   Mantém o restante do site isolado quando este arquivo for compartilhado */
+
+/* Camada de fundo animada e translúcida para todo o site */
+html, body {
+	height: 100%;
+}
+
+body {
+	position: relative;
+	overflow-x: hidden;
+}
+
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	/* Gradiente ainda mais forte (modo claro) */
+	background: linear-gradient(270deg, rgba(77,136,255,0.95), rgba(77,255,204,0.95), rgba(255,120,120,0.95));
+	background-size: 300% 300%;
+	filter: blur(4px);
+	animation: gradientBG 12s ease infinite;
+	mix-blend-mode: normal;
+	opacity: 1;
+}
+
+/* Versão do gradiente para modo escuro: tons mais profundos e igualmente fortes */
+body.dark::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	/* Gradiente escuro mais saturado */
+	background: linear-gradient(270deg, rgba(12,36,120,0.95), rgba(24,120,84,0.95), rgba(140,36,60,0.95));
+	background-size: 300% 300%;
+	filter: blur(4px);
+	animation: gradientBG 12s ease infinite;
+	mix-blend-mode: normal;
+	opacity: 1;
+}
+
+@keyframes gradientBG {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+
+/* Coloca o conteúdo acima da camada animada */
+header, nav, .container, footer, #toggleDark, .grid img, .card {
+	position: relative;
+	z-index: 1;
+}
+
+/* Logo pequeno no canto superior esquerdo */
+/* Header base (sem ícone) */
+header { position: relative; padding-left: 0; }
+
+@media (max-width: 480px) {
+	header { padding-left: 0; }
+}
+
+
+body.galeria {
+	font-family: Arial, sans-serif;
+	margin: 0;
+	background: #f3f4f6;
+	color: #222;
+	transition: 0.3s;
+}
+
+body.galeria header {
+	background: #0d6efd;
+	padding: 40px 20px;
+	text-align: center;
+	color: white;
+	font-size: 30px;
+	font-weight: bold;
+}
+
+body.galeria nav {
+	background: white;
+	padding: 15px;
+	text-align: center;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+	position: sticky;
+	top: 0;
+}
+
+body.galeria nav a {
+	margin: 0 15px;
+	color: #0d6efd;
+	font-weight: bold;
+	text-decoration: none;
+	font-size: 18px;
+}
+
+body.galeria .container {
+	max-width: 900px;
+	margin: 40px auto;
+	background: rgba(255,255,255,0.82);
+	padding: 30px;
+	border-radius: 18px;
+	box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+	transition: 0.3s;
+	backdrop-filter: blur(6px);
+}
+
+body.galeria .grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 15px;
+}
+
+body.galeria .grid img {
+	width: 100%;
+	border-radius: 12px;
+	transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body.galeria .grid img:hover {
+	transform: scale(1.08);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+	filter: brightness(1.1);
+}
+
+#toggleDark, .toggle {
+	position: fixed;
+	top: 20px;
+	right: 20px;
+	background: #0d6efd;
+	color: white;
+	padding: 12px 20px;
+	border-radius: 25px;
+	cursor: pointer;
+	font-size: 16px;
+	border: none;
+	box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+	z-index: 999;
+}
+
+/* Dark Mode (escopado para body.galeria) */
+body.galeria.dark {
+	background: #0f0f0f;
+	color: #e8e8e8;
+}
+
+body.galeria.dark nav {
+	background: #1a1a1a;
+}
+
+body.galeria.dark nav a {
+	color: #4ea8ff;
+}
+
+body.galeria.dark .container {
+	background: #1a1a1a;
+}
+
+body.galeria.dark header {
+	background: #003a88;
+}
+
+body.galeria.dark #toggleDark, body.galeria.dark .toggle {
+	background: #ffc107;
+	color: black;
+}
+
+/* Pequena responsividade */
+@media (max-width: 480px) {
+	body.galeria header { font-size: 22px; padding: 24px 12px; }
+	body.galeria nav a { margin: 0 8px; font-size: 16px; }
+}
+
+/* Estilos para a página Inicial (body.index) e Contato (body.contato)
+   Repetidos intencionalmente para manter cada página isolada caso não
+   queiramos que todas compartilhem exatamente o mesmo layout. */
+
+body.index,
+body.contato,
+body.sitebios {
+	font-family: Arial, sans-serif;
+	margin: 0;
+	background: #f3f4f6;
+	color: #222;
+	transition: 0.3s;
+}
+
+body.index header,
+body.contato header,
+body.sitebios header {
+	background: #0d6efd;
+	padding: 40px 20px;
+	text-align: center;
+	color: white;
+	font-size: 30px;
+	font-weight: bold;
+}
+
+body.index nav,
+body.contato nav,
+body.sitebios nav {
+	background: white;
+	padding: 15px;
+	text-align: center;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+	position: sticky;
+	top: 0;
+}
+
+body.index nav a,
+body.contato nav a,
+body.sitebios nav a {
+	margin: 0 15px;
+	color: #0d6efd;
+	font-weight: bold;
+	text-decoration: none;
+	font-size: 18px;
+}
+
+body.index .container,
+body.contato .container,
+body.sitebios .container {
+	max-width: 900px;
+	margin: 40px auto;
+	background: rgba(255,255,255,0.82);
+	padding: 30px;
+	border-radius: 18px;
+	box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+	transition: 0.3s;
+	backdrop-filter: blur(6px);
+}
+
+body.index ul {
+	line-height: 1.8;
+	margin-left: 20px;
+}
+
+body.index li {
+	margin-bottom: 10px;
+}
+
+body.contato input, body.contato textarea {
+	width: 100%;
+	padding: 12px;
+	margin-bottom: 12px;
+	border-radius: 10px;
+	border: 1px solid #ccc;
+	box-sizing: border-box;
+}
+
+body.contato .container button {
+	background: #0d6efd;
+	color: white;
+	border: none;
+	padding: 12px 20px;
+	border-radius: 10px;
+	cursor: pointer;
+	font-size: 16px;
+}
+
+@media (max-width: 480px) {
+	body.index header, body.contato header, body.sitebios header { font-size: 22px; padding: 24px 12px; }
+	body.index nav a, body.contato nav a, body.sitebios nav a { margin: 0 8px; font-size: 16px; }
+}
+
+/* Modo escuro para index/contato */
+body.index.dark, body.contato.dark, body.sitebios.dark {
+	background: #0f0f0f;
+	color: #e8e8e8;
+}
+
+body.index.dark nav, body.contato.dark nav, body.sitebios.dark nav {
+	background: #1a1a1a;
+}
+
+body.index.dark nav a, body.contato.dark nav a, body.sitebios.dark nav a {
+	color: #4ea8ff;
+}
+
+body.index.dark .container, body.contato.dark .container, body.sitebios.dark .container {
+	background: #1a1a1a;
+}
+
+body.contato.dark input, body.contato.dark textarea {
+	background: #2a2a2a;
+	color: #e8e8e8;
+	border-color: #444;
+}
+
+body.contato.dark .container button {
+	background: #0047b3;
+}
+
+body.contato.dark .container button:hover {
+	background: #003080;
+}
+
+body.index.dark header, body.contato.dark header, body.sitebios.dark header {
+	background: #003a88;
+}
+
+body.index.dark #toggleDark, body.index.dark .toggle, body.contato.dark #toggleDark, body.contato.dark .toggle, body.sitebios.dark #toggleDark, body.sitebios.dark .toggle {
+	background: #ffc107;
+	color: black;
+}
+
+/* Estilos para Site de Gravação de Bios (body.sitebios) com variáveis CSS */
+:root {
+	--bg: #f5f6fa;
+	--text: #2d2d2d;
+	--card: #ffffff;
+	--primary: #0066ff;
+	--primary-dark: #0047b3;
+}
+
+body.dark {
+	--bg: #1a1a1d;
+	--text: #e4e4e4;
+	--card: #26262a;
+	--primary: #4d8fff;
+	--primary-dark: #2d5fcc;
+}
+
+body.sitebios {
+	margin: 0;
+	font-family: Arial, sans-serif;
+	background: var(--bg);
+	color: var(--text);
+	transition: 0.4s;
+}
+
+body.sitebios header {
+	padding: 40px 20px;
+	text-align: center;
+	background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+	color: white;
+	box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+body.sitebios nav {
+	background: var(--card);
+	padding: 12px 20px;
+	display: flex;
+	justify-content: center;
+	gap: 30px;
+	position: sticky;
+	top: 0;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+	align-items: center;
+}
+
+body.sitebios nav .nav-links {
+	display: flex;
+	gap: 30px;
+	justify-content: center;
+	flex: 1 1 auto;
+}
+
+body.sitebios nav a {
+	color: var(--primary);
+	font-weight: bold;
+	text-decoration: none;
+	transition: 0.2s;
+}
+
+body.sitebios nav a:hover {
+	color: var(--primary-dark);
+}
+
+body.sitebios .container {
+	width: 90%;
+	max-width: 1100px;
+	margin: 40px auto;
+}
+
+body.sitebios .card {
+	background: var(--card);
+	padding: 25px;
+	border-radius: 15px;
+	margin-bottom: 25px;
+	box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+/* Position the dark-toggle inside the nav on the right */
+body.sitebios #toggleDark, body.sitebios .toggle {
+	position: absolute;
+	right: 18px;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 1000;
+}
+
+/* Same nav layout and toggle positioning for other pages */
+body.index nav .nav-links, body.galeria nav .nav-links, body.contato nav .nav-links {
+	display: flex;
+	gap: 30px;
+	justify-content: center;
+	flex: 1 1 auto;
+}
+
+body.index #toggleDark, body.index .toggle, body.galeria #toggleDark, body.galeria .toggle, body.contato #toggleDark, body.contato .toggle {
+	position: absolute;
+	right: 18px;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 1000;
+}
+
+body.sitebios iframe {
+	width: 100%;
+	height: 350px;
+	border-radius: 12px;
+	margin-top: 15px;
+	border: none;
+}
+
+body.sitebios footer {
+	background: var(--primary);
+	color: white;
+	padding: 20px;
+	text-align: center;
+	margin-top: 40px;
+}
+
+/* Garanta que o botão 'Voltar ao Início' apareça acima do background animado */
+.back-home {
+	position: relative;
+	z-index: 2;
+}
+.back-home .back-home-btn {
+	display: inline-block;
+	background: #0066ff;
+	color: white;
+	padding: 12px 30px;
+	border-radius: 8px;
+	text-decoration: none;
+	font-weight: bold;
+	transition: background 0.18s ease;
+}
+.back-home .back-home-btn:hover {
+	background: #0047b3;
+}
+
